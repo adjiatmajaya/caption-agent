@@ -316,8 +316,7 @@ contentForm.addEventListener('submit', async (event) => {
   items.unshift(item);
   saveItems();
   renderList();
-});  
-showToast('Caption & Prompt AI berhasil dibuat!');
+});
 
 //BAGIAN 3
 
@@ -422,3 +421,25 @@ filterButtons.forEach((button) => {
 
 // Tampilkan data yang sudah tersimpan saat halaman pertama kali dibuka
 renderList();
+
+// ============================================
+// 9. TOMBOL LONCAT KE ATAS (BACK TO TOP)
+// ============================================
+const btnScrollTop = document.getElementById('btn-scroll-top');
+
+if (btnScrollTop) {
+  const toggleScrollTopBtn = () => {
+    if (window.scrollY > 250) {
+      btnScrollTop.classList.add('show');
+    } else {
+      btnScrollTop.classList.remove('show');
+    }
+  };
+
+  window.addEventListener('scroll', toggleScrollTopBtn, { passive: true });
+  toggleScrollTopBtn();
+
+  btnScrollTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}

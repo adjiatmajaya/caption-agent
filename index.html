@@ -34,12 +34,19 @@
   <main class="container">
     <!-- PANDUAN: Awalnya disembunyikan (atribut hidden), nanti dibuka lewat JS -->
     <section id="panduan-section" class="card" hidden>
-      <h2>Cara Pakai (4 Langkah Mudah)</h2>
+      <h2>Cara Pakai (5 Langkah Mudah)</h2>
+      <p class="subtitle">Ikuti langkah di bawah supaya hasil caption &amp; hook sesuai dengan kebutuhan konten kamu.</p>
       <ol>
-        <li><strong>Pilih kategori &amp; gaya bahasa</strong> sesuai jenis konten kamu.</li>
-        <li><strong>Isi topik &amp; kalimat pembuka (hook)</strong> — link YouTube &amp; timestamp boleh dikosongkan.</li>
-        <li>Klik <strong>Simpan &amp; Buat Caption</strong> untuk membuat caption 3 platform + prompt AI secara otomatis.</li>
-        <li>Klik <strong>Salin</strong> pada teks yang diinginkan, lalu tempel di aplikasi upload kamu.</li>
+        <li><strong>Pilih kategori &amp; gaya bahasa</strong> sesuai jenis konten (termasuk <em>Gaming</em>, <em>Edukasi</em>, <em>Podcast</em>, dll.).</li>
+        <li><strong>Isi Topik / Inti Video</strong> — cukup kolom ini saja yang wajib diisi.</li>
+        <li><strong>Lengkapi kolom opsional jika perlu:</strong>
+          <ul>
+            <li><strong>Judul Video &amp; Hook 3 Detik Pertama</strong> boleh dikosongkan agar dibuatkan otomatis oleh AI, atau klik tombol <strong>Acak Judul</strong> / <strong>Acak Hook</strong> setelah Topik diisi (ada jeda 3 detik antar klik).</li>
+            <li><strong>Link YouTube &amp; Timestamp</strong> boleh dikosongkan jika kamu merekam video sendiri.</li>
+          </ul>
+        </li>
+        <li><strong>Pilih Status Produksi</strong> lalu klik <strong>Simpan &amp; Buat Caption</strong>. AI akan membuatkan caption untuk YouTube Shorts, Instagram Reels, TikTok, dan Prompt AI sekaligus (jika AI sedang gangguan, sistem otomatis memakai template cadangan).</li>
+        <li><strong>Salin &amp; kelola konten:</strong> klik <strong>Salin</strong> pada teks yang diinginkan, lalu tempel di aplikasi upload. Semua riwayat tersimpan otomatis di browser pada <strong>Daftar Konten Kamu</strong> — gunakan filter status, tombol <strong>Muat Caption</strong>, atau <strong>Hapus</strong> kapan saja.</li>
       </ol>
     </section>
 
@@ -197,6 +204,26 @@
       </div>
     </section>
   </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <p>&copy; 2026 Muhamad Adji Atmajaya | Graphic Design &amp; Tech Enthusiast</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tombol loncat ke atas (Back to Top) -->
+  <button
+    type="button"
+    id="btn-scroll-top"
+    class="scroll-top-btn"
+    aria-label="Kembali ke atas"
+    title="Kembali ke atas"
+  >
+    <i data-lucide="arrow-up"></i>
+  </button>
 
   <!-- Notifikasi singkat saat teks berhasil disalin -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden>
