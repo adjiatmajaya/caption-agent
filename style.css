@@ -1,0 +1,356 @@
+/*BAGIAN 1
+
+/* ============================================
+   1. VARIABEL WARNA & FONT (Cool Tech Slate)
+   ============================================ */
+:root {
+  --bg-main: #0b1620;       /* Navy gelap khas background portofolio */
+  --bg-surface: #14212e;    /* Navy kebiruan untuk kartu & navbar */
+  --bg-input: #0e1822;      /* Navy lebih gelap untuk kolom input */
+  --text-main: #e6edf3;     /* Putih bersih agar kontras */
+  --text-muted: #8da2b5;    /* Biru lembut (bukan abu-abu kusam) */
+  --accent: #26b5a5;        /* Teal/cyan khas tombol & judul portofolio */
+  --accent-hover: #38ccb8;  /* Teal lebih terang saat disentuh mouse */
+  --accent-text: #061b1c;   /* Teks gelap di atas tombol teal */
+  --border: #203142;        /* Garis pinggir navy halus */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+/* ============================================
+   2. RESET DASAR & TATA LETAK UTAMA
+   ============================================ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-main);
+  /* background-image: radial-gradient(circle at 80% 0%, rgba(38, 181, 165, 0.14), transparent 30%); */
+  color: var(--text-main);
+  line-height: 1.6;
+  padding-bottom: 64px;
+}
+
+.container {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ============================================
+   3. NAVBAR & KARTU
+   ============================================ */
+.navbar {
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+}
+
+.navbar-inner {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-bottom: 24px;
+}
+
+h1 {
+  font-size: 1.45rem;
+  margin-bottom: 6px;
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin-bottom: 22px;
+}
+
+#panduan-section ol {
+  padding-left: 20px;
+  margin-top: 12px;
+  color: var(--text-muted);
+  display: grid;
+  gap: 8px;
+}
+
+/* ============================================
+   4. FORM INPUT
+   ============================================ */
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+label {
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.optional {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+input,
+select,
+textarea {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  color: var(--text-main);
+  background-color: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* ============================================
+   5. TOMBOL & FILTER
+   ============================================ */
+button {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 12px 18px;
+  background-color: var(--accent);
+  /* color: #f2f5f7; */
+  color: var(--accent-text);
+  margin-top: 6px;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  padding: 8px 14px;
+  background-color: transparent;
+  color: var(--text-main);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover,
+.btn-copy:hover,
+.filter-btn:hover {
+  border-color: var(--accent);
+}
+
+.btn-copy,
+.filter-btn {
+  padding: 6px 12px;
+  background-color: var(--bg-input);
+  color: var(--text-main);
+  border-color: var(--border);
+  font-size: 0.8rem;
+}
+
+.filter-btn.active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  /* color: #f2f5f7; */
+  color: var(--accent-text);
+}
+
+/* ============================================
+   6. HASIL CAPTION, DAFTAR KONTEN & TOAST
+   ============================================ */
+.output-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.output-box textarea {
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.output-header,
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.content-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.empty-state {
+  color: var(--text-muted);
+  text-align: center;
+  padding: 28px 16px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background-color: var(--accent);
+  color: #f2f5f7;
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* Responsif untuk layar HP */
+@media (max-width: 680px) {
+  .form-row,
+  .output-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 20px;
+  }
+}
+
+/*BAGIAN 2
+
+/* ============================================
+   7. KARTU DAFTAR KONTEN (Tahap 5)
+   ============================================ */
+.content-card {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  display: grid;
+  gap: 10px;
+}
+
+.content-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.content-card-title {
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+
+.content-card-meta {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.content-card-hook {
+  font-size: 0.88rem;
+  color: var(--text-main);
+}
+
+.badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--accent);
+  color: var(--text-main);
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-danger {
+  padding: 6px 12px;
+  background-color: transparent;
+  color: #e08c8c;
+  border-color: #5c3a3a;
+  font-size: 0.8rem;
+}
+
+.btn-danger:hover {
+  border-color: #e08c8c;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

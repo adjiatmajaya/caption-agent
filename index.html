@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hook &amp; Caption Generator — Universal</title>
+
+  <!-- Font CDN dari Google Fonts (Plus Jakarta Sans & IBM Plex Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Menghubungkan file CSS kita (diisi di Tahap 2) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- HEADER: Judul web & tombol buka-tutup Panduan -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <div class="brand">
+        <i data-lucide="sparkles"></i>
+        <span>Hook &amp; Caption Generator</span>
+      </div>
+      <button type="button" id="btn-panduan" class="btn-secondary" aria-expanded="false">
+        <i data-lucide="help-circle"></i>
+        <span>Panduan Penggunaan</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- PANDUAN: Awalnya disembunyikan (atribut hidden), nanti dibuka lewat JS -->
+    <section id="panduan-section" class="card" hidden>
+      <h2>Cara Pakai (4 Langkah Mudah)</h2>
+      <ol>
+        <li><strong>Pilih kategori &amp; gaya bahasa</strong> sesuai jenis konten kamu.</li>
+        <li><strong>Isi topik &amp; kalimat pembuka (hook)</strong> — link YouTube &amp; timestamp boleh dikosongkan.</li>
+        <li>Klik <strong>Simpan &amp; Buat Caption</strong> untuk membuat caption 3 platform + prompt AI secara otomatis.</li>
+        <li>Klik <strong>Salin</strong> pada teks yang diinginkan, lalu tempel di aplikasi upload kamu.</li>
+      </ol>
+    </section>
+
+    <!-- BAGIAN 1: Form Input Konten Baru -->
+    <section class="card">
+      <h1>Rencanakan Konten Baru</h1>
+      <p class="subtitle">Isi data singkat di bawah untuk membuat caption otomatis siap salin.</p>
+
+      <form id="content-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="niche">Kategori / Niche Konten</label>
+            <select id="niche" required>
+              <option value="Edukasi/Motivasi">Edukasi / Motivasi</option>
+              <option value="Podcast/Klip">Podcast / Klip</option>
+              <option value="Tutorial/Tips">Tutorial / Tips</option>
+              <option value="Vlog/Lifestyle">Vlog / Lifestyle</option>
+              <option value="Review/Jualan">Review / Jualan</option>
+              <option value="Hiburan/Komedi">Hiburan / Komedi</option>
+               <option value="Gaming">Gaming</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="tone">Gaya Bahasa (Tone)</label>
+            <select id="tone" required>
+              <option value="Santai & Akrab">Santai &amp; Akrab</option>
+              <option value="Profesional & Informatif">Profesional &amp; Informatif</option>
+              <option value="Singkat & To The Point">Singkat &amp; To The Point</option>
+            </select>
+          </div>
+        </div>
+
+                <!-- Wajib diisi cukup 1 kolom ini saja -->
+        <div class="form-group">
+          <label for="topic">Topik / Inti Video</label>
+          <input
+            type="text"
+            id="topic"
+            placeholder="Contoh: cara atur waktu belajar tanpa begadang"
+            required
+          />
+        </div>
+
+        <!-- Opsional: user boleh isi sendiri, atau klik tombol Acak Ide -->
+        <div class="form-group">
+          <div class="output-header">
+            <label for="title">Judul Video <span class="optional">(Opsional)</span></label>
+            <button type="button" id="btn-idea-title" class="btn-copy">Acak Judul</button>
+          </div>
+          <input
+            type="text"
+            id="title"
+            placeholder="Kosongkan agar dibuatkan otomatis"
+          />
+        </div>
+
+        <div class="form-group">
+          <div class="output-header">
+            <label for="hook">Hook 3 Detik Pertama <span class="optional">(Opsional)</span></label>
+            <button type="button" id="btn-idea-hook" class="btn-copy">Acak Hook</button>
+          </div>
+          <textarea
+            id="hook"
+            rows="2"
+            placeholder="Kosongkan agar dibuatkan otomatis"
+          ></textarea>
+        </div>
+
+        <!-- Opsional: sengaja tanpa atribut 'required' dan pakai type="text" -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="youtube-url">Link YouTube <span class="optional">(Opsional)</span></label>
+            <input type="text" id="youtube-url" placeholder="Kosongkan jika merekam video sendiri" />
+          </div>
+          <div class="form-group">
+            <label for="timestamp">Timestamp <span class="optional">(Opsional)</span></label>
+            <input type="text" id="timestamp" placeholder="Contoh: 04:12 - 05:05" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="status">Status Produksi</label>
+          <select id="status">
+            <option value="Ide">Ide</option>
+            <option value="Editing">Editing</option>
+            <option value="Siap Upload">Siap Upload</option>
+            <option value="Tayang">Tayang</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-primary">
+          <i data-lucide="wand-2"></i>
+          <span>Simpan &amp; Buat Caption</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- BAGIAN 2: Hasil Generator Caption & Prompt AI -->
+    <section class="card" id="output-section">
+      <h2>Hasil Caption &amp; Prompt AI</h2>
+      <p class="subtitle">Otomatis terisi setelah kamu menekan tombol di atas.</p>
+
+      <div class="output-grid">
+        <div class="output-box">
+          <div class="output-header">
+            <label for="out-youtube">YouTube Shorts</label>
+            <button type="button" class="btn-copy" data-copy-target="out-youtube">Salin</button>
+          </div>
+          <textarea id="out-youtube" rows="5" readonly placeholder="Caption YouTube Shorts akan muncul di sini..."></textarea>
+        </div>
+
+        <div class="output-box">
+          <div class="output-header">
+            <label for="out-instagram">Instagram Reels</label>
+            <button type="button" class="btn-copy" data-copy-target="out-instagram">Salin</button>
+          </div>
+          <textarea id="out-instagram" rows="5" readonly placeholder="Caption Instagram Reels akan muncul di sini..."></textarea>
+        </div>
+
+        <div class="output-box">
+          <div class="output-header">
+            <label for="out-tiktok">TikTok</label>
+            <button type="button" class="btn-copy" data-copy-target="out-tiktok">Salin</button>
+          </div>
+          <textarea id="out-tiktok" rows="5" readonly placeholder="Caption TikTok akan muncul di sini..."></textarea>
+        </div>
+
+        <div class="output-box">
+          <div class="output-header">
+            <label for="out-prompt">Prompt AI (Cari Ide Hook)</label>
+            <button type="button" class="btn-copy" data-copy-target="out-prompt">Salin</button>
+          </div>
+          <textarea id="out-prompt" rows="5" readonly placeholder="Prompt AI untuk membantu brainstorming hook..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 3: Daftar Konten Tersimpan & Filter Status -->
+    <section class="card" id="list-section">
+      <div class="list-header">
+        <h2>Daftar Konten Kamu</h2>
+        <div class="filter-group" id="filter-group">
+          <button type="button" class="filter-btn active" data-filter="all">Semua</button>
+          <button type="button" class="filter-btn" data-filter="Ide">Ide</button>
+          <button type="button" class="filter-btn" data-filter="Editing">Editing</button>
+          <button type="button" class="filter-btn" data-filter="Siap Upload">Siap Upload</button>
+          <button type="button" class="filter-btn" data-filter="Tayang">Tayang</button>
+        </div>
+      </div>
+
+      <!-- Wadah kosong: kartu konten akan digambar otomatis oleh JavaScript -->
+      <div id="content-list" class="content-list">
+        <p class="empty-state">Belum ada konten tersimpan. Yuk buat konten pertamamu!</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Notifikasi singkat saat teks berhasil disalin -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    Teks berhasil disalin!
+  </div>
+
+  <!-- Ikon CDN resmi dari Lucide (ringan, tanpa file lokal) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Menghubungkan file JavaScript kita (diisi bertahap mulai Tahap 3) -->
+  <script src="script.js"></script>
+</body>
+</html>
