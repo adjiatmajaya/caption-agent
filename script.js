@@ -7,16 +7,37 @@
 lucide.createIcons();
 
 // ============================================
-// 2. BUKA-TUTUP PANDUAN PENGGUNAAN
+// 2. POP-UP MODAL PANDUAN PENGGUNAAN
 // ============================================
 const btnPanduan = document.getElementById('btn-panduan');
-const panduanSection = document.getElementById('panduan-section');
+const btnClosePanduan = document.getElementById('btn-close-panduan');
+const panduanModal = document.getElementById('panduan-modal');
 
-btnPanduan.addEventListener('click', () => {
-  // Jika sedang tersembunyi -> tampilkan; jika tampil -> sembunyikan
-  const akanDibuka = panduanSection.hidden;
-  panduanSection.hidden = !akanDibuka;
-  btnPanduan.setAttribute('aria-expanded', String(akanDibuka));
+function bukaPanduan() {
+  panduanModal.hidden = false;
+  btnPanduan.setAttribute('aria-expanded', 'true');
+}
+
+function tutupPanduan() {
+  panduanModal.hidden = true;
+  btnPanduan.setAttribute('aria-expanded', 'false');
+}
+
+btnPanduan.addEventListener('click', bukaPanduan);
+btnClosePanduan.addEventListener('click', tutupPanduan);
+
+// Tutup modal kalau user klik area gelap di luar kotak
+panduanModal.addEventListener('click', (event) => {
+  if (event.target === panduanModal) {
+    tutupPanduan();
+  }
+});
+
+// Tutup modal kalau user tekan tombol Escape
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !panduanModal.hidden) {
+    tutupPanduan();
+  }
 });
 
 // ============================================

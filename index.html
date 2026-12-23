@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hook &amp; Caption Generator — Universal</title>
+    <link rel="icon" type="image/png" href="https://adjiatmajaya.github.io/assets/logo-jaya-icon.png" />
 
   <!-- Font CDN dari Google Fonts (Plus Jakarta Sans & IBM Plex Mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,38 +18,59 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- HEADER: Judul web & tombol buka-tutup Panduan -->
+    <!-- HEADER: Kiri nama, tengah ikon/monogram, kanan Portofolio + tombol Panduan -->
   <header class="navbar">
     <div class="container navbar-inner">
-      <div class="brand">
+      <a href="https://adjiatmajaya.github.io/" class="brand" target="_blank" rel="noopener">
+        Muhamad Adji Atmajaya
+      </a>
+      <div class="brand-center" aria-hidden="true">
         <i data-lucide="sparkles"></i>
-        <span>Hook &amp; Caption Generator</span>
       </div>
-      <button type="button" id="btn-panduan" class="btn-secondary" aria-expanded="false">
-        <i data-lucide="help-circle"></i>
-        <span>Panduan Penggunaan</span>
-      </button>
+      <div class="nav-actions">
+        <a href="https://adjiatmajaya.github.io/" class="nav-link" target="_blank" rel="noopener">
+          Portofolio
+        </a>
+        <button type="button" id="btn-panduan" class="btn-secondary" aria-expanded="false">
+                  <img
+          src="https://adjiatmajaya.github.io/assets/logo-jaya-icon.png"
+          alt="Logo Jaya"
+          class="brand-logo"
+        />
+          <span>Panduan</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- PANDUAN: Awalnya disembunyikan (atribut hidden), nanti dibuka lewat JS -->
-    <section id="panduan-section" class="card" hidden>
-      <h2>Cara Pakai (5 Langkah Mudah)</h2>
-      <p class="subtitle">Ikuti langkah di bawah supaya hasil caption &amp; hook sesuai dengan kebutuhan konten kamu.</p>
-      <ol>
-        <li><strong>Pilih kategori &amp; gaya bahasa</strong> sesuai jenis konten (termasuk <em>Gaming</em>, <em>Edukasi</em>, <em>Podcast</em>, dll.).</li>
-        <li><strong>Isi Topik / Inti Video</strong> — cukup kolom ini saja yang wajib diisi.</li>
-        <li><strong>Lengkapi kolom opsional jika perlu:</strong>
-          <ul>
-            <li><strong>Judul Video &amp; Hook 3 Detik Pertama</strong> boleh dikosongkan agar dibuatkan otomatis oleh AI, atau klik tombol <strong>Acak Judul</strong> / <strong>Acak Hook</strong> setelah Topik diisi (ada jeda 3 detik antar klik).</li>
-            <li><strong>Link YouTube &amp; Timestamp</strong> boleh dikosongkan jika kamu merekam video sendiri.</li>
-          </ul>
-        </li>
-        <li><strong>Pilih Status Produksi</strong> lalu klik <strong>Simpan &amp; Buat Caption</strong>. AI akan membuatkan caption untuk YouTube Shorts, Instagram Reels, TikTok, dan Prompt AI sekaligus (jika AI sedang gangguan, sistem otomatis memakai template cadangan).</li>
-        <li><strong>Salin &amp; kelola konten:</strong> klik <strong>Salin</strong> pada teks yang diinginkan, lalu tempel di aplikasi upload. Semua riwayat tersimpan otomatis di browser pada <strong>Daftar Konten Kamu</strong> — gunakan filter status, tombol <strong>Muat Caption</strong>, atau <strong>Hapus</strong> kapan saja.</li>
-      </ol>
+    <!-- HERO: Tampilan atas bersih seperti Calculator UMKM -->
+    <section class="hero">
+      <span class="hero-badge">Universal • Ramah Pemula</span>
+      <h1 class="hero-title">Hook &amp; Caption Generator</h1>
+      <p class="hero-subtitle">
+        Buat judul, hook 3 detik, dan caption siap salin untuk YouTube Shorts, Instagram Reels, dan TikTok.
+      </p>
     </section>
+
+    <!-- POP-UP MODAL PANDUAN: tidak makan tempat di halaman -->
+    <div id="panduan-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="panduan-title" hidden>
+      <div class="modal-box">
+        <div class="modal-header">
+          <h2 id="panduan-title">Panduan Penggunaan</h2>
+          <button type="button" id="btn-close-panduan" class="modal-close" aria-label="Tutup panduan">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <ol class="modal-list">
+          <li><strong>Pilih kategori &amp; gaya bahasa</strong> sesuai jenis konten kamu.</li>
+          <li><strong>Isi Topik / Inti Video</strong> — judul, hook, link YouTube, dan timestamp boleh dikosongkan.</li>
+          <li>Gunakan tombol <strong>Acak Judul / Acak Hook</strong> kalau butuh ide cepat.</li>
+          <li>Klik <strong>Simpan &amp; Buat Caption</strong> untuk membuat caption 3 platform + prompt AI secara otomatis.</li>
+          <li>Klik <strong>Salin</strong> pada teks yang diinginkan, lalu tempel di aplikasi upload kamu.</li>
+        </ol>
+      </div>
+    </div>
 
     <!-- BAGIAN 1: Form Input Konten Baru -->
     <section class="card">
